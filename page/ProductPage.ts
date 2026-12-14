@@ -146,7 +146,9 @@ export class ProductPage {
 
         this.CountryDropDowm = page.getByLabel('Country')
 
-        this.SelectCheckBox = page.locator('#termsofservice').nth(0)
+        //this.SelectCheckBox = page.locator('#termsofservice').nth(0)
+
+        this.SelectCheckBox = page.locator('#termsofservice')
 
         this.CheckoutButton = page.locator('.button-1.checkout-button')
 
@@ -160,7 +162,7 @@ export class ProductPage {
         this.ComputerTab = page.locator('a[href="/computers"]').first()
 
         //this.ComputerTab = page.locator('ul.top-menu').getByRole('link', { name: 'Computers', exact: true })
-        
+
         //this.DesktopsTab = page.locator('.sub-category-item').getByRole('link',{name:'Desktops'})
 
         this.DesktopsTab = page.getByRole('link', { name: 'Desktops', description: 'Show products in category Desktops', exact: true })
@@ -170,6 +172,9 @@ export class ProductPage {
 
         //this.ProcessorSlow = page.getByLabel('Slow', { exact: true })
         this.ShoppingCartCount = page.locator('.cart-qty')
+
+        // awit page.getRole('button',{name: 'login'})
+        // await page.getByRole('button',{name:' searchbox'})
 
     }
 
@@ -183,21 +188,40 @@ export class ProductPage {
         await this.Selectbook.click()
     }
 
+    // async clickAddToCart() {
+    //     await this.Addtocart.click()
+    // }
+
     async clickAddToCart() {
         await this.Addtocart.click()
+
+        await this.page.locator('.bar-notification')
+            .filter({ hasText: 'The product has been added to your shopping cart' })
+            .waitFor({ state: 'visible' })
     }
 
-    async clickOnShoppingCart() {
-        await this.Selectshopingcart.click()
-    }
+
+    // async clickOnShoppingCart() {
+    //     await this.Selectshopingcart.click()
+    // }
+
+async clickOnShoppingCart() {
+    await this.Selectshopingcart.click()
+    await this.page.waitForURL(/cart/)
+}
 
     async selectCountry() {
         await this.CountryDropDowm.selectOption({ label: 'India' })
     }
 
+    // async clickOnCheckBox() {
+    //     await this.SelectCheckBox.check()
+    // }
+
     async clickOnCheckBox() {
-        await this.SelectCheckBox.check()
-    }
+    await this.SelectCheckBox.waitFor({ state: 'visible' })
+    await this.SelectCheckBox.check()
+}
 
     async clickOnCheckOutButton() {
         await this.CheckoutButton.click()
@@ -207,10 +231,20 @@ export class ProductPage {
 
         await this.Jewelrytab.click()
     }
-    async clickonJAddtoCart() {
-        await this.JewellryAddtocart.click()
+    // async clickonJAddtoCart() {
+    //     await this.JewellryAddtocart.click()
 
-    }
+    // }
+
+    async clickonJAddtoCart() {
+    await this.JewellryAddtocart.click()
+
+    await this.page.locator('.bar-notification')
+        .filter({
+            hasText: 'The product has been added to your shopping cart'
+        })
+        .waitFor({ state: 'visible' })
+}
 
     async clickonComputers() {
 
@@ -234,8 +268,12 @@ export class ProductPage {
     async selectProcessor(processor: string) {
         await this.page.getByLabel(processor, { exact: true }).check()
     }
-    async getShoppingCartCount() {
-        return await this.ShoppingCartCount.textContent()
+    // async getShoppingCartCount() {
+    //     return await this.ShoppingCartCount.textContent()
+    // }
+
+    async getShoppingCartCount(): Promise<string> {
+        return (await this.ShoppingCartCount.textContent())?.trim() ?? ''
     }
 
 
