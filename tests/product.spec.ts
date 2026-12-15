@@ -260,6 +260,7 @@ test('@regression Add jewelry to cart', async ({ productPage, checkoutPage }) =>
     await productPage.clickonJewelrylink()
     await productPage.clickonJAddtoCart()
     await productPage.clickOnShoppingCart()
+    await productPage.verifyProductInCart('Black & White Diamond Heart')
     await productPage.clickOnCheckBox()
     await productPage.clickOnCheckOutButton()
 

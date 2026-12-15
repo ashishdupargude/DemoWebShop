@@ -276,5 +276,15 @@ async clickOnShoppingCart() {
         return (await this.ShoppingCartCount.textContent())?.trim() ?? ''
     }
 
+    async verifyProductInCart(productName: string) {
+    const product = this.page.locator('.cart-item-row')
+        .getByRole('link', {
+            name: productName,
+            exact: true
+        })
+
+    await product.waitFor({ state: 'visible' })
+}
+
 
 }
