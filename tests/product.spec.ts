@@ -182,7 +182,7 @@ test('@smoke Add book to cart', async ({ productPage, checkoutPage }) => {
     await checkoutPage.PaymentContinueInfoButton()
     await checkoutPage.ConfirmOrderButton()
     await checkoutPage.ThanksContinueButton()
-   
+
 })
 
 
@@ -236,7 +236,7 @@ test('@smoke Add computers to cart', async ({ productPage, checkoutPage }) => {
 
     await productPage.clickAddToCart()
 
-    
+
 
 
     await productPage.clickOnShoppingCart()
@@ -271,4 +271,23 @@ test('@regression Add jewelry to cart', async ({ productPage, checkoutPage }) =>
     await checkoutPage.PaymentContinueInfoButton()
     await checkoutPage.ConfirmOrderButton()
     await checkoutPage.ThanksContinueButton()
-})
+  await checkoutPage.ConfirmOrderButton()
+
+await checkoutPage.BillingContinueButton()
+console.log('After billing:', productPage.page.url())
+
+await checkoutPage.ClickInStorePickup()
+await checkoutPage.ShippingContinueButtonNew()
+console.log('After shipping:', productPage.page.url())
+
+await checkoutPage.PaymentContinueButton()
+console.log('After payment method:', productPage.page.url())
+
+await checkoutPage.PaymentContinueInfoButton()
+console.log('After payment info:', productPage.page.url())
+
+await checkoutPage.ConfirmOrderButton()
+
+
+}
+)
